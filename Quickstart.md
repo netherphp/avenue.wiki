@@ -58,6 +58,8 @@ On a fresh project it is very likely your `index.php` only need be a few lines l
 ```php
 <?php
 
+require('vendor/autoload.php');
+
 $Config = new Nether\Object\Datastore;
 Nether\Avenue\Library::Init($Config);
 
