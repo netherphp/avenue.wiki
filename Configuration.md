@@ -47,17 +47,17 @@ MyProject/
 	routes.phson
 ```
 
-## Nether.Avenue.RouteFile (Library::ConfRouteFile)
+## Nether.Avenue.RouteFile (`Library::ConfRouteFile`)
 ### (string) '../routes.phson'
 
 This points to the cached routing map file created by the `vendor/bin/netherave gen` command. If this file is not found the Router will fall back to a directory scan. This default RouteFile is relative to the `index.php` file. It accepts absolute paths too.
 
-## Nether.Avenue.RouteRoot (Library::ConfRouteRoot)
+## Nether.Avenue.RouteRoot (`Library::ConfRouteRoot`)
 ### (string) '../routes'
 
 This points to the directory that should be scanned to generate the routing map. The default RouteRoot is relative to the `index.php` file. It accepts absolute paths too.
 
-## Nether.Avenue.DomainLvl (Library::ConfDomainLvl)
+## Nether.Avenue.DomainLvl (`Library::ConfDomainLvl`)
 ### (int) 2
 
 This is how many domain segments will be considered by the route matching system. The default (2) means it will only consider "normal" domains. A Value of 3 would enable considering of subdomains as well.
