@@ -106,7 +106,7 @@ This is technically optional.
 If you do not compile the route map to a static file it will scan the directory every page hit. This is OK while you are greenfielding but on production you will want it to use a cache.
 
 ```sh
-$ netherave gen --show
+$ vendor/bin/netherave gen --show
 ```
 
 ```text
