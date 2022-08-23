@@ -52,13 +52,20 @@ $ composer install netherphp/avenue
 
 ## Step 2: Setup Router (www/index.php).
 
+On a fresh project it is very likely your `index.php` only need be a few lines long.
+
+
 ```php
+<?php
+
 $Config = new Nether\Object\Datastore;
 Nether\Avenue\Library::Init($Config);
 
 $Router = new Nether\Avenue\Router($Config);
 $Router->Run();
 ```
+
+* See -link- for more configuration info.
 
 
 
@@ -69,12 +76,13 @@ $Router->Run();
 
 namespace Routes;
 
-use Nether;
+use Nether\Avenue\Route;
+use Nether\Avenue\Meta\RouteHandler;
 
 class Home
-extends Nether\Avenue\Route {
+extends Route {
 
-	#[Nether\Avenue\Meta\RouteHandler('/index')]
+	#[RouteHandler('/index')]
 	public function
 	Index():
 	void {
@@ -87,15 +95,15 @@ extends Nether\Avenue\Route {
 
 ```
 
+* See -link- for more route and attribute info, including specifying Domains, HTTP Verbs, and extracting info from the URLs.
+
 
 
 ## Step 4: Compile Static Route Map (routes.phson)
 
 This is technically optional.
 
-If you do not compile the route map to a static file it will scan the directory
-every page hit. This is OK while you are greenfielding but on production you
-will want it to use a cache.
+If you do not compile the route map to a static file it will scan the directory every page hit. This is OK while you are greenfielding but on production you will want it to use a cache.
 
 ```sh
 $ netherave gen --show
@@ -110,5 +118,4 @@ Summary:
    Routes\Home::Index
 ```
 
-From this point on any time you hit the root of this website it will run the
-router and determine to execute `Routes\Home::Index()` method.
+From this point on any time you hit the root of this website it will run the router and determine to execute `Routes\Home::Index()` method.
