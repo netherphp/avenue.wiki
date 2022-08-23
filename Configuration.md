@@ -26,7 +26,7 @@ ConfDomainSep = 'Nether.Avenue.DomainSep';
 // if you trust you can read and type.
 var_dump($Config['Nether.Avenue.RouteFile']);
 
-// or let your ide yell at you for undefined consts if you typo one.
+// or tab bash ide autocomplete idk.
 var_dump($Config[Nether\Avenue\Library::ConfRouteFile]);
 ```
 
