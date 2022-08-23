@@ -1,6 +1,4 @@
-**ONLY VALID FOR REDUX (5.0) BRANCH**
-
-This is a really quick skim of how you could get the library up and running with minimal effort.
+This is a really quick skim of how you could get the library up and running.
 
 *Example Project Directory Structure*
 ```text
