@@ -32,12 +32,7 @@ RewriteRule ^(.*)$ /index.php [QSA,L]
 
 ## Step 1: Install Avenue
 
-First we have a new directory called `routes` to contain all our route files
-and to have Composer autoload them out of. This will tell it to seek for
-anything in the `Routes` namespace to the `routes` directory in the example
-project at the start of this guide. It is best to have all your routes
-(aka controllers) in their own directory so that the directory scanner won't
-have to wade through gallons of crap it does not care about.
+First we need a new directory called `routes` to contain all the route class files and have Composer autoload them from. This will tell it to seek for anything in the `Routes` namespace to the `routes` directory in the example project at the start of this guide. It is best to have all your routes (aka controllers) in their own directory so that the directory scanner won't have to wade through gallons of crap it does not care about.
 
 ```json
 "autoload": {
