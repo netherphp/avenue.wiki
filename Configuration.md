@@ -53,7 +53,7 @@ MyProject/
 This points to the cached routing map file created by the `vendor/bin/netherave gen` command. If this file is not found the Router will fall back to a directory scan. This default RouteFile is relative to the `index.php` file. It accepts absolute paths too.
 
 ## Nether.Avenue.RouteRoot (Library::ConfRouteRoot)
-### (string) '../routes'  (relative to the router index.php)
+### (string) '../routes'
 
 This points to the directory that should be scanned to generate the routing map. The default RouteRoot is relative to the `index.php` file. It accepts absolute paths too.
 
