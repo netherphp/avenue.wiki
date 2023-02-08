@@ -62,7 +62,7 @@ extends Nether\Avenue\Route {
 	Article(int $ArticleID, Nether\Common\Datastore $ExtraData):
 	void {
 
-		echo 'Home Page';
+		echo 'News Article View';
 		return;
 	}
 
@@ -82,7 +82,7 @@ extends Nether\Avenue\Route {
 	Article(int $ArticleID, News\Article $Article):
 	void {
 
-		echo 'Home Page';
+		echo 'News Article View';
 		return;
 	}
 
