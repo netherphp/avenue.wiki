@@ -51,4 +51,56 @@ extends Nether\Avenue\Route {
 ```
 
 
-# 
+If methods ask for an `$ExtraData` argument they will be given a `Common\Datastore` that exists for the duration of the request. It must come after any path slot arguments.
+
+```dart
+class Home
+extends Nether\Avenue\Route {
+
+	// answer index requests with the home page.
+	#[RouteHandler('/news/:ArticleID:')]
+	public function
+	Article(int $ArticleID, Nether\Common\Datastore $ExtraData):
+	void {
+
+		echo 'Home Page';
+		return;
+	}
+
+}
+```
+
+
+If a WillAnswerRequest method adds data to $ExtraData, you can ask for the keys it adds to be expanded by including them as arguments on the final request handler as well.
+
+```dart
+class Home
+extends Nether\Avenue\Route {
+
+	// answer index requests with the home page.
+	#[RouteHandler('/news/:ArticleID:')]
+	#[WillConfirmAnswerRequest]
+	public function
+	Article(int $ArticleID, News\Article $Article):
+	void {
+
+		echo 'Home Page';
+		return;
+	}
+
+	public function
+	ArticleWillAnswerRequest(int $ArticleID, Common\Datastore $ExtraData):
+	int {
+
+		$Article = News\Article::GetByID($ArticleID);
+
+		if(!$Article)
+		return Avenue\Response::CodeNotFound;
+
+		$ExtraData['Article'] = $Article;
+
+		return Avenue\Response::CodeOK;
+	}
+
+}
+```
