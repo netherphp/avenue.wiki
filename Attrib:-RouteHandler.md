@@ -57,7 +57,6 @@ If methods ask for an `$ExtraData` argument they will be given a `Common\Datasto
 class Home
 extends Nether\Avenue\Route {
 
-	// answer index requests with the home page.
 	#[RouteHandler('/news/:ArticleID:')]
 	public function
 	Article(int $ArticleID, Nether\Common\Datastore $ExtraData):
@@ -77,7 +76,6 @@ If a WillAnswerRequest method adds data to $ExtraData, you can ask for the keys 
 class Home
 extends Nether\Avenue\Route {
 
-	// answer index requests with the home page.
 	#[RouteHandler('/news/:ArticleID:')]
 	#[WillConfirmAnswerRequest]
 	public function
@@ -89,17 +87,17 @@ extends Nether\Avenue\Route {
 	}
 
 	public function
-	ArticleWillAnswerRequest(int $ArticleID, Common\Datastore $ExtraData):
+	ArticleWillAnswerRequest(int $ArticleID, Nether\Common\Datastore $ExtraData):
 	int {
 
 		$Article = News\Article::GetByID($ArticleID);
 
 		if(!$Article)
-		return Avenue\Response::CodeNotFound;
+		return Nether\Avenue\Response::CodeNotFound;
 
 		$ExtraData['Article'] = $Article;
 
-		return Avenue\Response::CodeOK;
+		return Nether\Avenue\Response::CodeOK;
 	}
 
 }
